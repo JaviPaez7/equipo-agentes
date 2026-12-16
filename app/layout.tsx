@@ -30,7 +30,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <footer className="border-t border-zinc-200 bg-white">
           <div className="mx-auto max-w-7xl px-4 py-6 text-sm text-zinc-500 sm:px-6">
-            Next.js · Vercel Workflows · Neon Postgres · Claude. Construido con Claude Code.
+            Proyecto de{" "}
+            <a href="https://portfolio.javistudio.dev" className="font-medium text-zinc-700 hover:underline">
+              Javier Páez
+            </a>{" "}
+            ·{" "}
+            <a href="https://github.com/JaviPaez7/equipo-agentes" className="font-medium text-zinc-700 hover:underline">
+              código en GitHub
+            </a>
+            . Next.js · Vercel Workflows · Neon Postgres · Claude. Construido con Claude Code.
           </div>
         </footer>
       </body>

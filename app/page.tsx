@@ -31,7 +31,7 @@ export default function Home() {
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <section className="grid items-start gap-8 lg:grid-cols-12">
         <div className="lg:col-span-5 lg:pt-4">
-          <p className="text-sm font-semibold uppercase tracking-wider text-violet-700">Prueba técnica · Equipo de 3 agentes</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-violet-700">Equipo de 3 agentes de IA</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl">
             Pide un cambio en una web y mira cómo lo resuelven tres agentes de IA
           </h1>
