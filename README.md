@@ -3,7 +3,7 @@
 Tres agentes de IA (**Orquestador**, **Develop** y **Testing**) que trabajan juntos para aplicar cambios a una web. Le pides algo como «añade una página de contacto a esta web» y en pantalla ves, en directo, cómo el Orquestador divide la petición en tareas, cómo Develop edita los archivos y cómo Testing comprueba el resultado y le devuelve lo que falla hasta que todo pasa.
 
 - **App:** <https://equipo-agentes-delta.vercel.app>
-- [Ver el fallo que encontró Testing y la corrección de Develop](https://equipo-agentes-delta.vercel.app/runs/eb332bb7-9359-4314-a20a-031afa245b28). Es una ejecución real conservada de desarrollo. La página de contacto existía, pero el menú de la panadería todavía no llevaba a ella. Se pueden abrir los dos informes sin iniciar sesión.
+- [Ver el fallo que encontró Testing y la corrección de Develop](https://equipo-agentes-delta.vercel.app/runs/eb332bb7-9359-4314-a20a-031afa245b28#tarea-5fd739cc-2c4c-4186-916d-9ec8ff1264e2). Es una ejecución real conservada de desarrollo. La página de contacto existía, pero el menú de la panadería todavía no llevaba a ella. Se pueden abrir los dos informes sin iniciar sesión.
 - **Usuario de prueba:** se facilita en la entrega. Ver ejecuciones es público; lanzar una nueva requiere iniciar sesión.
 
 ## Qué hace cada agente
