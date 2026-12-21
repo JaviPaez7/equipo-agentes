@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Equipo de agentes · Orquestador, Develop y Testing",
-    template: "%s · Equipo de agentes",
+    default: "Trío · Orquestador, Develop y Testing",
+    template: "%s · Trío",
   },
   description:
     "Tres agentes de IA trabajan juntos sobre una web: el Orquestador reparte tareas, Develop las programa y Testing las comprueba hasta que todo pasa.",

@@ -12,7 +12,7 @@ export function SiteHeader() {
             <span className="size-2.5 rounded-full bg-sky-500" />
             <span className="size-2.5 rounded-full bg-emerald-500" />
           </span>
-          Equipo de agentes
+          Trío
         </Link>
         <Suspense fallback={<span className="h-8 w-24" />}>
           <SessionArea />

@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Equipo de agentes
+# Trío (equipo de agentes)
 
 - Arquitectura, variables de entorno y puesta en marcha: `README.md`.
 - Cada turno de agente es un paso de `workflows/agent-team.ts`. Los pasos deben ser idempotentes: Workflows puede reintentarlos.
