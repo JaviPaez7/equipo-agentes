@@ -2,6 +2,7 @@
 
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
+import { safeNext } from "@/lib/auth/next";
 import { verifyPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
 import { getDb } from "@/lib/db";
@@ -9,12 +10,6 @@ import { users } from "@/lib/db/schema";
 
 export interface LoginState {
   error: string | null;
-}
-
-function safeNext(value: FormDataEntryValue | null): string {
-  const next = typeof value === "string" ? value : "/";
-  // Only same-site relative paths, never "//evil.com".
-  return next.startsWith("/") && !next.startsWith("//") ? next : "/";
 }
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
