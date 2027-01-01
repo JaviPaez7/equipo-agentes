@@ -4,7 +4,7 @@
 
 - **App:** <https://equipo-agentes-delta.vercel.app>
 - [Ver el fallo que encontró Testing y la corrección de Develop](https://equipo-agentes-delta.vercel.app/runs/eb332bb7-9359-4314-a20a-031afa245b28#tarea-5fd739cc-2c4c-4186-916d-9ec8ff1264e2). Es una ejecución real conservada de desarrollo. La página de contacto existía, pero el menú de la panadería todavía no llevaba a ella. Se pueden abrir los dos informes sin iniciar sesión.
-- **Usuario de prueba:** se facilita en la entrega. Ver ejecuciones es público; lanzar una nueva requiere iniciar sesión.
+- **Acceso:** ver las ejecuciones es público. Para lanzar una hace falta usuario: escríbeme a javipaeztoledo@gmail.com.
 
 ## Qué hace cada agente
 
@@ -143,28 +143,15 @@ npm run build
 3. En *Settings → Environment Variables*, marca **Enable access to System Environment Variables**. Workflows detecta que está en Vercel por `VERCEL_DEPLOYMENT_ID`; sin esa casilla usa el almacenamiento local, que en Vercel es de solo lectura, y todas las ejecuciones fallan antes del primer paso.
 4. Ejecuta `npm run db:migrate` y `npm run db:seed` contra la base de datos de producción, con `ENV_FILE` apuntando a un archivo con sus variables.
 
-## Cómo se usaron Claude Code y Codex
+## Cómo se hizo
 
-Dirigí la implementación inicial con **Claude Code** y pedí a **Codex** una revisión de la demo publicada. A partir de esa revisión, Codex implementó la cobertura por criterio y la repetición final, probó las interacciones en Chromium, corrigió la cancelación y la reserva simultánea de cupo y sincronizó la navegación del visor. La primera ejecución que se conserva en la demo muestra el fallo de la página huérfana que encontramos durante el desarrollo.
+Dirigí la implementación con **Claude Code** y pedí a **Codex** una revisión independiente de la demo publicada. Las decisiones que más pesaron:
 
-Trabajo inicial con Claude Code:
+- **Vercel Workflows para la ejecución larga:** las funciones del plan gratuito se cortan a los 300 s.
+- **Neon y no Supabase:** el plan gratuito de Supabase pausa el proyecto tras una semana sin uso.
+- **Una web de ejemplo y no un repositorio real:** cada ejecución es rápida y se puede repetir.
 
-- **Análisis y decisiones.** Claude Code leyó el enunciado y comprobó en la documentación de Vercel sus restricciones:
-  - el plan gratuito de AI Gateway no incluye modelos de Claude;
-  - las funciones de Hobby se cortan a los 300 s;
-  - Workflows está incluido en Hobby.
-
-  Con eso propuso la arquitectura: Workflows para la ejecución larga, Neon en lugar de Supabase porque el plan gratuito de Supabase pausa el proyecto tras una semana sin uso, y una web de ejemplo interna en lugar de un repositorio real.
-- **Documentación antes que memoria.** Next.js 16 cambia APIs respecto a versiones anteriores. Claude Code consultó la documentación incluida en `node_modules/next/dist/docs/` y la de la API de Claude antes de escribir código.
-- **Implementación y pruebas.** Claude Code escribió el código y lo verificó con:
-  - TypeScript, ESLint y `next build`;
-  - pruebas unitarias del editor de archivos y de las comprobaciones de Testing;
-  - el navegador integrado de Claude Code: abrió la app, inició sesión, lanzó ejecuciones y revisó el panel.
-- **Errores encontrados al probar.** Ejemplos:
-  - el navegador bloqueaba el CSS y el JS de la vista previa aislada, así que ahora se incrustan en la página;
-  - eventos duplicados en el panel cuando dos consultas se solapaban;
-  - el prefijo técnico de los errores se colaba en los mensajes de la interfaz.
-- **Infraestructura.** Claude Code creó la base de datos con el conector de Neon y aplicó las migraciones. Las claves no están en el código: se configuran como variables de entorno.
+Nada se dio por bueno sin tipos, lint, pruebas y una ejecución en el navegador. Así salió el fallo de la página huérfana que se ve en la primera ejecución de la demo.
 
 ## Limitaciones conocidas
 
